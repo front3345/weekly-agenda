@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Weekly Aesthetic Timeline</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap');
+        
+        body {
+            background: #fff0f5; /* لون بينك خفيف جداً */
+            display: flex; justify-content: center;
+            padding: 50px 20px;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        /* الخط الزمني */
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background: #ffb6c1;
+            top: 0; bottom: 0; left: 20px;
+        }
+
+        .day-container {
+            padding: 10px 40px;
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        /* النقطة اللي على الخط */
+        .dot {
+            position: absolute;
+            left: 12px; top: 15px;
+            width: 18px; height: 18px;
+            background: #ff69b4;
+            border: 3px solid #fff;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .content {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(255, 182, 193, 0.3);
+        }
+
+        .day-name { color: #ff69b4; font-weight: 800; font-size: 1.1rem; }
+        .activity-item { font-size: 0.9rem; color: #555; margin-top: 5px; }
+        
+        /* تلوين خاص للأيام الفاضية */
+        .free { background: #fffaf0; border: 1px dashed #ffb6c1; }
+    </style>
+</head>
+<body>
+
+    <div class="timeline" id="timeline">
+        </div>
+
+    <script>
+        const data = [
+            { day: "Saturday", tasks: ["Quran: 10am", "Code Spark: 8:30pm"] },
+            { day: "Sunday", tasks: ["Free Day"], type: "free" },
+            { day: "Monday", tasks: ["Quran: 10am", "Graphic Design: 8pm"] },
+            { day: "Tuesday", tasks: ["Code Spark: 8:30pm"] },
+            { day: "Wednesday", tasks: ["Quran: 10am", "Programming: 6pm"] },
+            { day: "Thursday", tasks: ["Free Day"], type: "free" },
+            { day: "Friday", tasks: ["Free Day"], type: "free" }
+        ];
+
+        const timeline = document.getElementById("timeline");
+
+        data.forEach(item => {
+            const html = `
+                <div class="day-container">
+                    <div class="dot"></div>
+                    <div class="content ${item.type || ''}">
+                        <div class="day-name">${item.day}</div>
+                        ${item.tasks.map(t => `<div class="activity-item">✨ ${t}</div>`).join('')}
+                    </div>
+                </div>
+            `;
+            timeline.innerHTML += html;
+        });
+    </script>
+</body>
+</html>
